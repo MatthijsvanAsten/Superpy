@@ -1,0 +1,10 @@
+Dit rapport zal in ongeveer 300 woorden je meenemen in drie technische elementen in mijn python code. Hierin komt naar voren welk probleem het oplost en waarom ik het zo heb gekozen te doen. 
+
+# Time travel
+Een belangrijk onderdeel van SuperPy is het time travel systeem, waarbij de applicatie niet afhankelijk is van de echte datum maar van een fictieve datum opgeslagen in `current_date.txt`. Dit maakt het mogelijk om tijd te simuleren, zodat je kunt testen hoe producten verlopen en hoe voorraad zich over tijd ontwikkelt. De functie `get_today()` leest deze datum en gebruikt deze als tijdsbron. Als er iets fout gaat, valt het systeem terug op de echte datum. Dit zorgt ervoor dat alle functies zoals buy, sell en reports consistent werken en goed testbaar zijn.
+
+# Inventory 
+Binnen mijn code krijgt elk product een unieke ID, dit helpt om de juiste koppeling te krijgen tussen `bought.csv` en `sold.csv`. Hierdoor weet het systeem precies welk item verkocht is en wordt dubbele verkoop voorkomen. Dit is belangrijk omdat meerdere producten dezelfde naam en prijs kunnen hebben. Door deze manier is het mogelijk om de producten goed aan elkaar te linken, zodat er geen fouten optreden in de revenue bijv. 
+
+# JSON discount report
+Als één van de twee extra features bevat superpy xtra feature waarbij producten die bijna verlopen zijn automatisch worden gelogd in een JSON-bestand (`discount_report.json`). Wanneer een product dicht bij de vervaldatum komt, wordt er een korting toegepast (35%) en opgeslagen. Dit geeft inzicht in welke producten mogelijk verspild worden en kan gebruikt worden voor analyse of toepassingen zoals een samenwerking met too good to go. Daarnaast kan een lagere prijs ook helpen om de omzet te verhogen. JSON is gekozen omdat goed bruikbaar is voor andere tools en makkelijk gedeeld kan worden.
